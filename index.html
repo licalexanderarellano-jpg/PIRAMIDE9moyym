@@ -419,8 +419,9 @@ nav.tabs button[aria-current="page"] { color: var(--cone); }
         { id: 'sentadilla', t: 'Sentadilla trasera con barra', d: '4 × 6–8 · descanso 2 min', kg: true },
         { id: 'rumano', t: 'Peso muerto rumano', d: '3 × 8 · baja controlado 3 segundos', kg: true },
         { id: 'remo', t: 'Remo con barra', d: '4 × 8 · espalda recta', kg: true },
-        { id: 'militar', t: 'Press militar de pie', d: '3 × 8', kg: true },
-        { id: 'lagartijas', t: 'Lagartijas', d: '3 × máximo, dejando 2 en reserva · pecho firme' },
+        { id: 'militar', t: 'Press militar de pie', d: '3 × 8 · si molesta el hombro, baja el peso o detente', kg: true },
+        { id: 'lag-incl', t: 'Lagartijas inclinadas', d: '3 × 10–12 con las manos en una mesa o la pared · solo si no duele el hombro' },
+        { id: 'l-hombro', t: 'Rotación externa de hombro', d: '3 × 15 por lado, acostado de lado con una botella de 1 L · fortalece el hombro' },
         { id: 'zancada', t: 'Zancadas hacia atrás con barra', d: '3 × 8 por pierna', kg: true },
         { id: 'l-plancha', t: 'Plancha frontal', d: '3 × 40 s' } ] },
       { n: 'Cierre', items: [
@@ -539,7 +540,8 @@ nav.tabs button[aria-current="page"] { color: var(--cone); }
     'x-k1': ['Boca arriba, brazos al techo, rodillas a 90°.', 'Pega la espalda baja al piso todo el tiempo.', 'Estira un brazo y la pierna contraria sin tocar el piso, regresa y cambia.'],
     'x-k2': ['Apoya el antebrazo debajo del hombro.', 'Cuerpo en línea recta de pies a cabeza.', 'No dejes caer la cadera.'],
     'x-k4': ['De lado, apoya el antebrazo y la rodilla de arriba sobre una silla o cama.', 'Sube la cadera hasta formar una línea recta.', 'Empieza con rodilla apoyada; con el tiempo puedes apoyar el pie.'],
-    lagartijas: ['Manos un poco más abiertas que los hombros.', 'Cuerpo recto de cabeza a talones; aprieta abdomen.', 'Baja hasta que el pecho casi toque el piso, codos a 45°.', 'Si no salen 8, apoya las rodillas o las manos en una silla.'],
+    'lag-incl': ['Manos en el borde de una mesa firme o en la pared, un poco más abiertas que los hombros.', 'Cuerpo recto de cabeza a talones; aprieta abdomen.', 'Baja el pecho hacia la mesa con los codos a 45°, nunca abiertos en cruz.', 'Si duele, súbete más (pared) o baja menos. Si aun así duele, sáltatelo.'],
+    'l-hombro': ['Acuéstate de lado sobre el hombro que no trabaja; codo de arriba pegado a la cintura y doblado a 90°.', 'Con la botella en la mano, gira el antebrazo hacia arriba sin despegar el codo.', 'Baja lento en 2 segundos.', 'Peso muy ligero: es para fortalecer, no para cargar.'],
     'x-k5': ['Boca arriba, rodillas dobladas a 90° y brazos a los lados.', 'Lleva las rodillas al pecho despegando la cadera del piso.', 'Baja lento sin dejar caer las piernas.'],
     'x-k6': ['De rodillas sobre un cojín, con los tobillos atorados bajo un sillón o sujetos por alguien.', 'Cuerpo recto de rodillas a cabeza.', 'Déjate caer hacia adelante lo más lento que puedas.', 'Detén la caída con las manos y regresa empujando. Con el tiempo bajarás más.'],
     'l-bal': ['Suelta el balón y pégale con el empeine, tobillo firme.', 'Toques suaves, a la altura de la rodilla.', 'Cuando domines un pie, alterna derecho, izquierdo y muslo.', 'Anota tu récord en Progreso.'],
@@ -559,7 +561,7 @@ nav.tabs button[aria-current="page"] { color: var(--cone); }
     'j-a2': 'zigzag conos agilidad fútbol', 'j-a3': 'ejercicio frenado y cambio de dirección fútbol', 'x-k3': 'puente de glúteo con barra',
     'l-c2': 'movilidad cadera tobillo 90 90', 'x-k6': 'nordic hamstring curl en casa principiante', 'x-k5': 'crunch inverso técnica',
     'l-bal': 'ejercicios dominadas de balón para mejorar toque', 'x-bal': 'ejercicios de pared fútbol pase y control', 'v-bal': 'conducción de balón en espacio reducido ejercicios',
-    lagartijas: 'lagartijas técnica correcta', 'x-m1': 'rutina de movilidad para futbolistas', 'v-salto': 'jump squat técnica'
+    'lag-incl': 'lagartijas inclinadas en mesa técnica', 'l-hombro': 'rotación externa de hombro acostado de lado', 'x-m1': 'rutina de movilidad para futbolistas', 'v-salto': 'jump squat técnica'
   };
   var YT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg>';
   // ---------- Figuras animadas (vista de lado, mirando a la derecha) ----------
@@ -610,7 +612,7 @@ nav.tabs button[aria-current="page"] { color: var(--cone); }
   }
   var REDUCED = false; try { REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
   // Fotos reales: Free Exercise DB (dominio público), posición inicial (0) y final (1)
-  var PHOTOS = { sentadilla: 1, rumano: 1, remo: 1, militar: 1, zancada: 1, pesomuerto: 1, hipthrust: 1, 'x-k3': 1, pantorrilla: 1, pressuelo: 1, 'v-salto': 1, 'x-k1': 1, 'l-plancha': 1, lagartijas: 1, 'x-k5': 1, 'x-k6': 1 };
+  var PHOTOS = { sentadilla: 1, rumano: 1, remo: 1, militar: 1, zancada: 1, pesomuerto: 1, hipthrust: 1, 'x-k3': 1, pantorrilla: 1, pressuelo: 1, 'v-salto': 1, 'x-k1': 1, 'l-plancha': 1, 'lag-incl': 1, 'l-hombro': 1, 'x-k5': 1, 'x-k6': 1 };
   function photoHtml(i) {
     if (!PHOTOS[i.id]) return '';
     var src = function (k) { return 'img/ejercicios/' + i.id + '-' + k + '.jpg'; };
@@ -1125,7 +1127,7 @@ nav.tabs button[aria-current="page"] { color: var(--cone); }
       return '<div class="goal"><div class="gt"><b>' + esc(r[0]) + '</b><span class="small muted">' + esc(r[2]) + '</span></div><span class="gv ' + r[3] + '">' + esc(r[1]) + '</span></div>';
     }).join('') +
       '<div class="note"><b>La grasa no se quita por zonas.</b> Abdomen, pecho y cara se afinan cuando baja tu porcentaje de grasa total, y ese es el número que más importa aquí. ' +
-      'Las lagartijas, el press y el remo dan forma al pecho. La cara también se desinflama con menos sal, menos alcohol y buen sueño. ' +
+      'Las lagartijas inclinadas, el press y el remo dan forma al pecho. La cara también se desinflama con menos sal, menos alcohol y buen sueño. ' +
       (man ? 'Si al bajar de grasa sigue un bulto firme detrás del pezón, consulta a un médico: puede ser ginecomastia y tiene tratamiento.' : '') + '</div>';
     // Etapas
     var months = Math.max(0, (TODAY - parse(p.inicio || TODAY_ISO)) / (30.44 * 864e5));
