@@ -295,8 +295,8 @@ nav.tabs button[aria-current="page"] { color: var(--cone); }
   <!-- INBODY -->
   <section class="view" id="v-inbody" hidden>
     <div class="card">
-      <h2>InBody · Omron</h2>
-      <p class="small muted">Captura los datos de tu hoja del InBody (Salud Digna) o de tu báscula Omron; deja vacío lo que tu aparato no mida. Mídete cada 4 semanas, a la misma hora, en ayunas, sin haber entrenado y después de ir al baño, para que las mediciones se puedan comparar.</p>
+      <h2>Mi báscula Omron</h2>
+      <p class="small muted">Pésate una vez por semana, el mismo día, al levantarte: después de ir al baño, antes de comer o tomar agua, descalzo y con pies y manos secos. Así las mediciones se pueden comparar. Si te haces un InBody en Salud Digna, captúralo aquí también.</p>
       <div class="deltas" id="deltas"></div>
     </div>
     <div class="card">
@@ -307,17 +307,22 @@ nav.tabs button[aria-current="page"] { color: var(--cone); }
       <h3>Nueva medición</h3>
       <form class="form" id="ibForm" novalidate>
         <div class="field"><label for="ib-fecha">Fecha</label><input id="ib-fecha" type="date" required></div>
-        <div class="field"><label for="ib-peso">Peso (kg)</label><input id="ib-peso" type="number" step="0.1" inputmode="decimal" required></div>
-        <div class="field"><label for="ib-cintura">Cintura a la altura del ombligo (cm)</label><input id="ib-cintura" type="number" step="0.5" inputmode="decimal"></div>
-        <div class="field"><label for="ib-musculo">Masa músculo esquelético (kg)</label><input id="ib-musculo" type="number" step="0.1" inputmode="decimal"></div>
-        <div class="field"><label for="ib-musculoPct">Músculo esquelético (%) · Omron</label><input id="ib-musculoPct" type="number" step="0.1" inputmode="decimal"></div>
-        <div class="field"><label for="ib-grasaKg">Masa grasa corporal (kg)</label><input id="ib-grasaKg" type="number" step="0.1" inputmode="decimal"></div>
-        <div class="field"><label for="ib-grasaPct">Porcentaje de grasa (PGC %)</label><input id="ib-grasaPct" type="number" step="0.1" inputmode="decimal"></div>
-        <div class="field"><label for="ib-visceral">Nivel grasa visceral</label><input id="ib-visceral" type="number" step="1" inputmode="numeric"></div>
-        <div class="field"><label for="ib-agua">Agua corporal total (L)</label><input id="ib-agua" type="number" step="0.1" inputmode="decimal"></div>
-        <div class="field"><label for="ib-tmb">Tasa metabólica basal (kcal)</label><input id="ib-tmb" type="number" step="1" inputmode="numeric"></div>
-        <div class="field"><label for="ib-edadCorp">Edad corporal · Omron</label><input id="ib-edadCorp" type="number" step="1" inputmode="numeric"></div>
-        <div class="field"><label for="ib-puntaje">Puntuación InBody</label><input id="ib-puntaje" type="number" step="1" inputmode="numeric"></div>
+        <div class="field"><label for="ib-peso">Peso · kg</label><input id="ib-peso" type="number" step="0.1" inputmode="decimal" required></div>
+        <div class="field"><label for="ib-grasaPct">% Fat · grasa</label><input id="ib-grasaPct" type="number" step="0.1" inputmode="decimal"></div>
+        <div class="field"><label for="ib-musculoPct">% Muscle · músculo</label><input id="ib-musculoPct" type="number" step="0.1" inputmode="decimal"></div>
+        <div class="field"><label for="ib-tmb">kcal RM · metabolismo</label><input id="ib-tmb" type="number" step="1" inputmode="numeric"></div>
+        <div class="field"><label for="ib-edadCorp">Body age · edad corporal</label><input id="ib-edadCorp" type="number" step="1" inputmode="numeric"></div>
+        <div class="field"><label for="ib-visceral">Visceral fat · grasa visceral</label><input id="ib-visceral" type="number" step="1" inputmode="numeric"></div>
+        <div class="field"><label for="ib-cintura">Cintura en el ombligo · cm (opcional)</label><input id="ib-cintura" type="number" step="0.5" inputmode="decimal"></div>
+        <div class="field"><label>BMI · IMC (se calcula solo)</label><div id="ibImc" class="small muted" style="padding:8px 0">—</div></div>
+        <details class="how" style="grid-column:1/-1"><summary>Datos extra del InBody de Salud Digna</summary>
+          <div class="form" style="margin-top:8px">
+            <div class="field"><label for="ib-musculo">Masa músculo esquelético (kg)</label><input id="ib-musculo" type="number" step="0.1" inputmode="decimal"></div>
+            <div class="field"><label for="ib-grasaKg">Masa grasa corporal (kg)</label><input id="ib-grasaKg" type="number" step="0.1" inputmode="decimal"></div>
+            <div class="field"><label for="ib-agua">Agua corporal total (L)</label><input id="ib-agua" type="number" step="0.1" inputmode="decimal"></div>
+            <div class="field"><label for="ib-puntaje">Puntuación InBody</label><input id="ib-puntaje" type="number" step="1" inputmode="numeric"></div>
+          </div>
+        </details>
       </form>
       <div class="row"><button class="btn" id="ibSave" type="button">Guardar medición</button><span class="small muted" id="ibMsg"></span></div>
     </div>
@@ -811,7 +816,7 @@ nav.tabs button[aria-current="page"] { color: var(--cone); }
   function dayLog(date) { if (!state.log[date]) state.log[date] = { done: {}, water: 0 }; var l = state.log[date]; l.done = l.done || {}; l.comidas = l.comidas || []; l.water = l.water || 0; return l; }
 
   var sel = TODAY_ISO;
-  var metric = 'peso';
+  var metric = 'grasaPct';
   var $ = function (id) { return document.getElementById(id); };
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function toast(msg) { var t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast._t); toast._t = setTimeout(function () { t.hidden = true; }, 1800); }
@@ -966,14 +971,14 @@ nav.tabs button[aria-current="page"] { color: var(--cone); }
 
   // ---------- InBody ----------
   var METRICS = [
-    { k: 'peso', l: 'Peso', u: 'kg', better: -1 },
     { k: 'grasaPct', l: '% Grasa', u: '%', better: -1 },
-    { k: 'musculo', l: 'Músculo', u: 'kg', better: 1 },
     { k: 'musculoPct', l: 'Músculo %', u: '%', better: 1 },
-    { k: 'cintura', l: 'Cintura', u: 'cm', better: -1 },
-    { k: 'grasaKg', l: 'Grasa', u: 'kg', better: -1 },
+    { k: 'peso', l: 'Peso', u: 'kg', better: -1 },
     { k: 'visceral', l: 'Visceral', u: '', better: -1 },
-    { k: 'edadCorp', l: 'Edad corp.', u: 'años', better: -1 }
+    { k: 'edadCorp', l: 'Edad corp.', u: 'años', better: -1 },
+    { k: 'cintura', l: 'Cintura', u: 'cm', better: -1 },
+    { k: 'musculo', l: 'Músculo kg', u: 'kg', better: 1 },
+    { k: 'grasaKg', l: 'Grasa kg', u: 'kg', better: -1 }
   ];
   function sorted() { return state.inbody.slice().sort(function (a, b) { return a.fecha < b.fecha ? -1 : a.fecha > b.fecha ? 1 : 0; }); }
   function fmtDate(s) { var d = parse(s); return d.getDate() + ' ' + MONTHS[d.getMonth()].slice(0, 3) + ' ' + String(d.getFullYear()).slice(2); }
@@ -997,10 +1002,10 @@ nav.tabs button[aria-current="page"] { color: var(--cone); }
     $('metricSeg').innerHTML = METRICS.map(function (m) { return '<button type="button" data-metric="' + m.k + '" aria-pressed="' + (m.k === metric) + '">' + m.l + '</button>'; }).join('');
     renderChart(rows);
     // Tabla
-    var th = '<thead><tr><th>Fecha</th><th>Peso</th><th>IMC</th><th>Cintura</th><th>Músculo</th><th>Músc. %</th><th>Grasa kg</th><th>PGC %</th><th>Visceral</th><th>Agua L</th><th>TMB</th><th>Edad corp.</th><th>Puntos</th><th></th></tr></thead><tbody>';
+    var th = '<thead><tr><th>Fecha</th><th>Peso</th><th>IMC</th><th>% Grasa</th><th>Músc. %</th><th>Visceral</th><th>Edad corp.</th><th>kcal RM</th><th>Cintura</th><th>Músc. kg</th><th>Grasa kg</th><th>Agua L</th><th>Puntos</th><th></th></tr></thead><tbody>';
     rows.slice().reverse().forEach(function (r) {
       var c = function (v) { return num(v) === null ? '<span class="muted">—</span>' : v; };
-      th += '<tr><td>' + fmtDate(r.fecha) + '</td><td>' + c(r.peso) + '</td><td>' + c(imc(r.peso)) + '</td><td>' + c(r.cintura) + '</td><td>' + c(r.musculo) + '</td><td>' + c(r.musculoPct) + '</td><td>' + c(r.grasaKg) + '</td><td>' + c(r.grasaPct) + '</td><td>' + c(r.visceral) + '</td><td>' + c(r.agua) + '</td><td>' + c(r.tmb) + '</td><td>' + c(r.edadCorp) + '</td><td>' + c(r.puntaje) + '</td>' +
+      th += '<tr><td>' + fmtDate(r.fecha) + '</td>' + [r.peso, imc(r.peso), r.grasaPct, r.musculoPct, r.visceral, r.edadCorp, r.tmb, r.cintura, r.musculo, r.grasaKg, r.agua, r.puntaje].map(function (v) { return '<td>' + c(v) + '</td>'; }).join('') +
         '<td><button type="button" class="btn danger sm" data-del="' + r.fecha + '">Borrar</button></td></tr>';
     });
     $('ibTable').innerHTML = th + '</tbody>';
@@ -1190,6 +1195,7 @@ nav.tabs button[aria-current="page"] { color: var(--cone); }
 
   var FIELDS = ['peso', 'cintura', 'musculo', 'musculoPct', 'grasaKg', 'grasaPct', 'visceral', 'agua', 'tmb', 'edadCorp', 'puntaje'];
   $('ib-fecha').value = TODAY_ISO;
+  $('ib-peso').addEventListener('input', function () { var v = imc(this.value); $('ibImc').textContent = v ? v + ' (con tu estatura de ' + state.profile.estatura + ' cm)' : '—'; });
   $('ibSave').addEventListener('click', function () {
     var fecha = $('ib-fecha').value, peso = num($('ib-peso').value);
     if (!fecha || peso === null) { $('ibMsg').textContent = 'Falta la fecha o el peso. Son los dos datos obligatorios.'; return; }
@@ -1200,6 +1206,7 @@ nav.tabs button[aria-current="page"] { color: var(--cone); }
     var latest = sorted().pop(); if (latest && latest.fecha === fecha) state.profile.peso = peso;
     save();
     FIELDS.forEach(function (k) { $('ib-' + k).value = ''; });
+    $('ibImc').textContent = '—';
     $('ibMsg').textContent = 'Medición del ' + fmtDate(fecha) + ' guardada.';
     renderAll();
   });
